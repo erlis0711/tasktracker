@@ -9,6 +9,23 @@ grails:
   profile: rest-api
   plugin:
     springsecurity:
+      userLookup:
+        userDomainClassName: com.erlis.tasktracker.User
+        authorityJoinClassName: com.erlis.tasktracker.UserRole
+      authority:
+        className: com.erlis.tasktracker.Role
+      controllerAnnotations:
+        staticRules:
+          - pattern: /
+            access: ['permitAll']
+          - pattern: /error
+            access: ['permitAll']
+      filterChain:
+        chainMap:
+          - pattern: /api/**
+            filters: JOINED_FILTERS,-exceptionTranslationFilter,-authenticationProcessingFilter,-securityContextPersistenceFilter,-rememberMeAuthenticationFilter
+          - pattern: /**
+            filters: JOINED_FILTERS,-restTokenValidationFilter,-restExceptionTranslationFilter
       rest:
         token:
           storage:
