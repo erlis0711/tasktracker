@@ -2,6 +2,7 @@ package com.erlis.tasktracker
 
 import grails.gorm.transactions.ReadOnly
 import grails.gorm.transactions.Transactional
+import java.time.LocalDate
 
 @Transactional
 class TaskService {
@@ -33,7 +34,7 @@ class TaskService {
                 title: data.title,
                 description: data.description,
                 priority: data.priority ? Priority.valueOf(data.priority as String) : Priority.MEDIUM,
-                dueDate: data.dueDate ? LocalDate.parse(data.dueDate as String) : null   // "2026-12-01"
+                dueDate: data.dueDate ? LocalDate.parse(data.dueDate as String) : null
         )
         if (data.assigneeId) {
             task.assignee = memberOf(project, data.assigneeId as Long)
