@@ -7,6 +7,15 @@ grails:
   codegen:
     defaultPackage: com.erlis.tasktracker
   profile: rest-api
+  cors:
+    enabled: true
+    allowedOrigins:
+      - http://localhost:5173        # exactly the address in the browser bar of the frontend
+    allowedHeaders:
+      - Content-Type
+      - Authorization
+    mappings:
+      '[/api/**]': inherit
   plugin:
     springsecurity:
       userLookup:
