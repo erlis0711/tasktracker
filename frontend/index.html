@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Task tracker</title>
+</head>
+<body>
+    <h1>Hello from the frontend!</h1>
+    <p>If you can read this at http://localhost:5173, the static server works.</p>
+
+    <!-- Add this inside <body> of your hello page (frontend/index.html), save, reload -->
+    <form id="demo-form">
+        <input id="demo-name" placeholder="Your name" required>
+        <button type="submit">Say hi</button>
+    </form>
+    <p id="demo-output"></p>
+
+    <script>
+        document.getElementById('demo-form').addEventListener('submit', (event) => {
+            event.preventDefault();                                  // stop the browser from reloading the page
+            const name = document.getElementById('demo-name').value; // what the user typed
+            document.getElementById('demo-output').textContent = `Hi ${name}!`;
+        });
+    </script>
+</body>
+</html>
