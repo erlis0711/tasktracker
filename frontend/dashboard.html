@@ -1,10 +1,41 @@
+<!-- dashboard.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Task Tracker · Dashboard</title>
+    <link rel="icon" href="data:,">              <!-- no icon file: stops a harmless favicon.ico 404 -->
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<header class="topbar">
+    <a href="dashboard.html" class="brand">Task Tracker</a>
+    <nav>
+        <a href="users.html" data-role="ROLE_ADMIN">Users</a>
+        <span id="who" class="muted"></span>
+        <button id="logout">Log out</button>
+    </nav>
+</header>
 
+<main class="container">
+    <div id="message" class="message" hidden></div>
+
+    <section>
+        <h2>My tasks</h2>
+        <div id="my-tasks" class="grid"></div>
+    </section>
+
+    <section>
+        <h2>Projects</h2>
+        <form id="create-project-form" class="card inline-form" data-role="ROLE_ADMIN">
+            <input id="project-name" placeholder="New project name" required>
+            <input id="project-description" placeholder="Description (optional)">
+            <button type="submit" class="primary">Create project</button>
+        </form>
+        <div id="projects" class="grid"></div>
+    </section>
+</main>
+<script type="module" src="js/dashboard.js"></script>
 </body>
 </html>
