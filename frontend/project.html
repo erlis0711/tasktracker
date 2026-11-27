@@ -2,9 +2,58 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Task Tracker · Project</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<header class="topbar">
+    <a href="dashboard.html" class="brand">Task Tracker</a>
+    <nav>
+        <a href="users.html" data-role="ROLE_ADMIN">Users</a>
+        <span id="who" class="muted"></span>
+        <button id="logout">Log out</button>
+    </nav>
+</header>
 
+<main class="container">
+    <p><a href="dashboard.html">← Back to dashboard</a></p>
+    <div id="message" class="message" hidden></div>
+
+    <section class="card">
+        <div class="card-head">
+            <h1 id="project-name">Loading…</h1>
+            <button id="delete-project" class="danger" data-role="ROLE_ADMIN">Delete project</button>
+        </div>
+        <p id="project-description" class="muted"></p>
+    </section>
+
+    <section>
+        <h2>Members</h2>
+        <ul id="members" class="member-list"></ul>
+        <form id="add-member-form" class="inline-form" data-role="ROLE_ADMIN">
+            <select id="add-member-select" required></select>
+            <button type="submit" class="primary">Add member</button>
+        </form>
+    </section>
+
+    <section>
+        <h2>Tasks</h2>
+        <form id="create-task-form" class="card inline-form" data-role="ROLE_ADMIN ROLE_MANAGER">
+            <input id="task-title" placeholder="Task title" required>
+            <select id="task-priority">
+                <option value="LOW">Low</option>
+                <option value="MEDIUM" selected>Medium</option>
+                <option value="HIGH">High</option>
+            </select>
+            <input id="task-due" type="date">
+            <select id="task-assignee"></select>
+            <button type="submit" class="primary">Add task</button>
+        </form>
+        <div id="tasks" class="grid"></div>
+    </section>
+</main>
+<script type="module" src="js/project.js"></script>
 </body>
 </html>
