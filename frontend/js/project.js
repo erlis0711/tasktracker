@@ -1,4 +1,4 @@
-// js/project.js — runs on project.html?id=7
+// project.js — runs on project.html?id=7
 import { api, hasRole } from './api.js';
 import { el, renderHeader, showMessage, statusBadge, STATUSES } from './ui.js';
 
@@ -88,7 +88,6 @@ function taskCard(task) {
                 ` · ${task.assignee ? 'assigned to ' + task.assignee.username : 'unassigned'}` }),
     ]);
 
-    // Status dropdown: only for the assignee (or an admin). The server checks this too.
     const isMine = task.assignee && task.assignee.username === session.username;
     if (isMine || isAdmin) {
         card.append(el('label', { className: 'small', text: 'Status ' }, [statusSelect(task)]));
@@ -150,7 +149,6 @@ function statusSelect(task) {
     return select;
 }
 
-// Assignee options = the project's members (managers cannot list all users)
 function fillAssigneeSelect(select, currentAssignee) {
     select.replaceChildren(el('option', { text: 'Unassigned', attrs: { value: '' } }));
     for (const member of project.members) {
