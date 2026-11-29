@@ -2,9 +2,29 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Task Tracker · Users</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<header class="topbar">
+    <a href="dashboard.html" class="brand">Task Tracker</a>
+    <nav>
+        <a href="users.html" data-role="ROLE_ADMIN">Users</a>
+        <span id="who" class="muted"></span>
+        <button id="logout">Log out</button>
+    </nav>
+</header>
 
+<main class="container">
+    <p><a href="dashboard.html">← Back to dashboard</a></p>
+    <div id="message" class="message" hidden></div>
+    <h1>Users and roles</h1>
+    <p class="muted">Managers can create, assign and delete tasks in projects they belong to.
+        A user must log in again after their roles change.</p>
+    <div id="users" class="grid"></div>
+</main>
+<script type="module" src="js/users.js"></script>
 </body>
 </html>
