@@ -1,0 +1,130 @@
+/* css/style.css — one small stylesheet for every page */
+
+:root {
+    --bg: #f5f6fa;
+    --card: #ffffff;
+    --text: #1f2430;
+    --muted: #6b7280;
+    --border: #e3e6ee;
+    --primary: #3b5bdb;
+    --danger: #e03131;
+    --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+
+/* The "hidden" attribute must win, even over display: flex below */
+[hidden] { display: none !important; }
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+a { color: var(--primary); text-decoration: none; }
+h1, h2, h3 { margin: 0 0 8px; line-height: 1.2; }
+h3 { font-size: 1.05rem; }
+section { margin-bottom: 32px; }
+
+.muted { color: var(--muted); }
+.small { font-size: 0.875rem; }
+
+/* ---------- top bar ---------- */
+.topbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 24px;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+}
+.topbar nav { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+.brand { font-weight: 700; color: var(--text); }
+
+.container { max-width: 1000px; margin: 0 auto; padding: 24px; }
+
+/* ---------- cards ---------- */
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+a.card { color: inherit; display: block; transition: box-shadow 0.15s; }
+a.card:hover { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); }
+
+.card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+
+/* Cards sit in a grid that becomes one column on a phone */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+}
+
+/* ---------- badges ---------- */
+.badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+    margin-right: 4px;
+}
+.status-todo        { background: #edf2ff; color: #364fc7; }
+.status-in_progress { background: #fff3bf; color: #8a6d00; }
+.status-done        { background: #d3f9d8; color: #2b8a3e; }
+.role               { background: #f1f3f5; color: #495057; }
+
+/* ---------- forms and buttons ---------- */
+label { display: block; margin-bottom: 12px; font-weight: 500; }
+input, select, button { font: inherit; }
+input, select {
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fff;
+}
+label input { display: block; width: 100%; margin-top: 4px; }
+
+button {
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+}
+button.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+button.danger  { color: var(--danger); border-color: #ffc9c9; }
+.small-btn { padding: 4px 10px; font-size: 0.875rem; }
+
+.inline-form { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.inline-form input { flex: 1 1 180px; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+.actions label { margin: 0; }
+
+.member-list { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.member {
+    display: flex; gap: 8px; align-items: center;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 999px; padding: 4px 6px 4px 14px;
+}
+
+/* ---------- messages ---------- */
+.message { padding: 10px 14px; border-radius: 8px; margin-bottom: 16px; }
+.message.error   { background: #fff5f5; color: #c92a2a; border: 1px solid #ffc9c9; }
+.message.success { background: #ebfbee; color: #2b8a3e; border: 1px solid #b2f2bb; }
+.message.info    { background: #e7f5ff; color: #1864ab; border: 1px solid #a5d8ff; }
+
+/* ---------- login page ---------- */
+.login-page { display: grid; place-items: center; min-height: 100vh; padding: 16px; }
+.login-card { width: 100%; max-width: 380px; }
+.login-card button { width: 100%; margin-top: 8px; }
