@@ -43,3 +43,7 @@ out/
 Thumbs.db
 .DS_Store
 target/
+
+### Logs and frontend tooling ###
+*.log
+node_modules/
