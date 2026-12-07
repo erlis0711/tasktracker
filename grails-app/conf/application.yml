@@ -1,3 +1,11 @@
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info
+  info:
+    env:
+      enabled: true
 info:
   app:
     name: '@info.app.name@'
@@ -28,6 +36,8 @@ grails:
           - pattern: /
             access: ['permitAll']
           - pattern: /error
+            access: ['permitAll']
+          - pattern: /actuator/info
             access: ['permitAll']
       filterChain:
         chainMap:
