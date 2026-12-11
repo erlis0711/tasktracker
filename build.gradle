@@ -25,6 +25,7 @@ apply plugin: "org.apache.grails.gradle.grails-gson"
 group = "com.erlis.tasktracker"
 
 repositories {
+    mavenLocal()
     mavenCentral()
     maven {
        url = 'https://repo.grails.org/grails/restricted'
@@ -57,6 +58,7 @@ dependencies {
     implementation "org.springframework.boot:spring-boot-tomcat"
     implementation "org.apache.grails:grails-spring-security"
     implementation "org.apache.grails:grails-spring-security-rest"
+    implementation "my.health.plugin:my-health-plugin:0.1.0"
     runtimeOnly "org.postgresql:postgresql"
     runtimeOnly "com.zaxxer:HikariCP"
     testImplementation "org.apache.grails:grails-testing-support-datamapping"
