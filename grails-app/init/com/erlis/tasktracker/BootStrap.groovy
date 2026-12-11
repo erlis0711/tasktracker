@@ -41,5 +41,11 @@ class BootStrap {
 
     def destroy = {
     }
+    def grailsApplication
 
+/*    def init = { servletContext ->
+        def plugins = grailsApplication.mainContext.getBean('pluginManager').allPlugins*.name
+        println ">>> Attached plugins: ${plugins} <<<"
+    }
+*/
 }
