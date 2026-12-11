@@ -3,9 +3,15 @@ management:
     web:
       exposure:
         include: health, info
+    access:
+      default: read_only
   info:
     env:
       enabled: true
+  endpoint:
+    health:
+      access: unrestricted
+      show-details: always
 info:
   app:
     name: '@info.app.name@'
@@ -38,6 +44,8 @@ grails:
           - pattern: /error
             access: ['permitAll']
           - pattern: /actuator/info
+            access: ['permitAll']
+          - pattern: /actuator/health
             access: ['permitAll']
       filterChain:
         chainMap:
