@@ -17,6 +17,8 @@ info:
     name: '@info.app.name@'
     version: '@info.app.version@'
     grailsVersion: '@info.app.grailsVersion@'
+server:
+  port: 8081
 grails:
   codegen:
     defaultPackage: com.erlis.tasktracker
