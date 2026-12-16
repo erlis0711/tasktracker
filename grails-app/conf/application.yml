@@ -1,8 +1,12 @@
+health-check:
+  services:
+    - name: tasktracker
+      url: http://localhost:8081
 management:
   endpoints:
     web:
       exposure:
-        include: health, info
+        include: "health, info"
     access:
       default: read_only
   info:
